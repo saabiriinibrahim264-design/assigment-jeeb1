@@ -1,0 +1,303 @@
+//Saabiriin Ibrahim Ismail
+//C6240413
+import java.util.Scanner;
+
+class FULL_project {
+
+    static Scanner input = new Scanner(System.in);
+    static double balance = 1000.0;
+
+    public static void main(String[] args) {
+
+        System.out.print("Dial *810#: ");
+        String code = input.nextLine();
+        if (code.equals("*810#")) {
+            showMenu();
+        } else {
+            System.out.println("USSD Code Khaldan!");
+        }
+    }
+
+    public static void showMenu() {
+
+        int choice;
+
+        do {
+            System.out.println("\n====== SOMNET ======");
+            System.out.println("1. Itus Haragga");
+            System.out.println("2. kaarka hadalka");
+            System.out.println("3. kaarka internet");
+            System.out.println("4. Lacag dirid");
+            System.out.println("5. bixi bil");
+            System.out.println("6. warbixin kooban");
+            System.out.println("7. banks");
+            System.out.println("8. TAAJ");
+            System.out.println("9. maareynta");
+            System.out.println("0. ka bax");
+
+            System.out.print("Dooro: ");
+            choice = input.nextInt();
+
+            processChoice(choice);
+
+        } while (choice != 9);
+    }
+
+    public static void processChoice(int choice) {
+
+
+        switch (choice) {
+
+            case 1:
+                System.out.println("\n--- Itus Haragga ---");
+                System.out.println("Haraagaagu waa: $" + balance);
+                break;
+
+            case 2:
+                int mareynta;
+
+                do {
+                    System.out.println("\nkaarka hadalka");
+                    System.out.println("1. ku shubo Airtime");
+                    System.out.println("2. ugu shub Airtime");
+                    System.out.println("3. data bundule subscritions");
+                    System.out.println("9. Ka bax");
+
+                    System.out.print("Dooro: ");
+                    mareynta = input.nextInt();
+
+                    switch (mareynta) {
+                        case 1:
+                            System.out.println("Internet Configuration");
+                            break;
+                        case 2:
+                            input.nextLine(); // Nadiifi Enter-ka
+
+                            System.out.println("\n--- Is Diiwaangelin ---");
+                            System.out.print("Gali magacaaga seddexan: ");
+
+                            String fullName = input.nextLine();
+
+                            System.out.println("\nWaad ku guuleysatay isdiiwaangelinta.");
+                            System.out.println("Magacaaga: " + fullName);
+                        case 3:
+                            int kaarka ;
+
+                            do {
+                                System.out.println("\n xirmad 25 sinti");
+                                System.out.println("1. xirmad 50 sinti");
+                                System.out.println("2. xirmad 1 dollar");
+                                System.out.println("9. Ka bax");
+
+                                System.out.print("Dooro: ");
+                                kaarka = input.nextInt();
+
+                                switch (kaarka) {
+
+                                    case 1:
+                                        System.out.println("Luqadda waxaa loo beddelay Somali.");
+                                        break;
+
+                                    case 2:
+                                        System.out.println("Language changed to English.");
+                                        break;
+
+                                    case 9:
+                                        System.out.println("Dib ugu laabashada Maaroynta.");
+                                        break;
+
+                                    default:
+                                        System.out.println("Doorasho khaldan!");
+                                }
+
+                            } while (kaarka != 9);
+                            break;
+                        case 9:
+                            System.out.println("Dib ugu laabashada Menu-ga");
+                            break;
+                        default:
+                            System.out.println("Doorasho Khaldan");
+                    }
+
+                } while (mareynta != 9);
+                break;
+
+            case 3:
+                System.out.println("\n--- PIN-PUK ---");
+                System.out.print("fadlan dooro bundle ka: ");
+                String phone = input.next();
+                System.out.println("Number-ka: " + phone);
+                break;
+
+            case 4:
+                System.out.println("\nLacag dirid");
+                System.out.print("fadlan gali mobilka: ");
+                String wrong = input.next();
+                System.out.println("Waxaad gelisay: " + wrong);
+                break;
+
+            case 5:
+                int service;
+
+                do {
+                    System.out.println("bixi bil");
+                    System.out.println("1. ku iibso");
+                    System.out.println("2. noqo");
+                    System.out.println("3. Ka bax");
+
+                    System.out.print("Dooro: ");
+                    service = input.nextInt();
+
+                    switch (service) {
+
+                        case 1:
+                            int gsm;
+
+                            do {
+                                System.out.println("\n--- Adeega GSM-ka ---");
+                                System.out.println("1. itus haraga");
+                                System.out.println("2. kaarka hadalka");
+                                System.out.println("3. kaarka internet");
+                                System.out.println("4. lacag dirid");
+                                System.out.println("5. bixi biil");
+                                System.out.println("6. wabixin kooban");
+                                System.out.println("7. Ka bax");
+
+                                System.out.print("Dooro: ");
+                                gsm = input.nextInt();
+
+                                switch (gsm) {
+                                    case 1:
+                                        System.out.println("Waxaad dooratay ka bax");
+                                        break;
+
+                                    case 2:
+                                        int packageChoice;
+
+                                        do {
+                                            System.out.println("\n--- Xirmooyinka Somnet ---");
+                                            System.out.println("1. Xirmooyinka Qanciye");
+                                            System.out.println("2. Xirmooyinka Maqsuud");
+                                            System.out.println("3. Xirmooyinka MiFi Plus");
+                                            System.out.println("4. Xirmooyinka Bulaal");
+                                            System.out.println("5. Ka bax");
+
+                                            System.out.print("Dooro: ");
+                                            packageChoice = input.nextInt();
+
+                                            switch (packageChoice) {
+
+                                                case 1:
+                                                    System.out.println("Waxaad dooratay Xirmooyinka Qanciye.");
+                                                    break;
+
+                                                case 2:
+                                                    System.out.println("Waxaad dooratay Xirmooyinka Maqsuud.");
+                                                    break;
+
+                                                case 3:
+                                                    System.out.println("Waxaad dooratay Xirmooyinka MiFi Plus.");
+                                                    break;
+
+                                                case 4:
+                                                    System.out.println("Waxaad dooratay Xirmooyinka Bulaal.");
+                                                    break;
+
+                                                case 5:
+                                                    System.out.println("Dib ugu laabashada Adeegyada Somnet.");
+                                                    break;
+
+                                                default:
+                                                    System.out.println("Doorasho khaldan!");
+                                            }
+
+                                        } while (packageChoice != 5);
+                                        break;
+                                    case 3:
+                                        System.out.println("Waxaad dooratay EVC Plus.");
+                                        break;
+
+                                    case 4:
+                                        System.out.println("Waxaad dooratay Merchant.");
+                                        break;
+
+                                    case 5:
+                                        System.out.println("Waxaad dooratay Reseller.");
+                                        break;
+
+                                    case 6:
+                                        System.out.println("Waxaad dooratay Code-yada Adeegyada.");
+                                        break;
+
+                                    case 7:
+                                        System.out.println("Dib ugu laabashada Adeegyada Somnet.");
+                                        break;
+
+                                    default:
+                                        System.out.println("Doorasho khaldan!");
+                                }
+
+                            } while (gsm != 7);
+                            break;
+
+                        case 2:
+                            System.out.println("Waxaad dooratay Xirmooyinka Somnet.");
+                            break;
+
+                        case 3:
+                            System.out.println("Dib ugu laabashada Menu-ga.");
+                            break;
+
+                        default:
+                            System.out.println("Doorasho khaldan!");
+                    }
+
+                } while (service != 3);
+                break;
+            case 6:
+                int vip;
+
+                do {
+                    System.out.println("\n--- VIP Numbers ---");
+                    System.out.println("1. Golden");
+                    System.out.println("2. Silver");
+                    System.out.println("9. Ka bax");
+
+                    System.out.print("Dooro VIP Numberska: ");
+                    vip = input.nextInt();
+
+                    switch (vip) {
+                        case 1:
+                            System.out.println("Golden VIP");
+                            break;
+                        case 2:
+                            System.out.println("Silver VIP");
+                            break;
+                        case 9:
+                            System.out.println("Dib ugu laabo");
+                            break;
+                    }
+
+                } while (vip != 9);
+                break;
+
+            case 7:
+                System.out.println("\nSMS ayaa laguu soo diray.");
+                break;
+
+            case 8:
+                System.out.println("\n--- Agent ---");
+                System.out.print("Gali Number-ka: ");
+                String num = input.next();
+                System.out.println("Number-ka: " + num);
+                break;
+
+            case 9:
+                System.out.println("\n Waku mahad san tahay isticmalka adega Somnet.");
+                break;
+
+            default:
+                System.out.println("Doorasho Khaldan!");
+        }
+    }
+}
